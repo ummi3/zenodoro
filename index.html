@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Breath Buddy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="top">
+      <span class="hint">drag me</span>
+      <div class="top-btns">
+        <button class="x" id="shrink" title="Just show the buddy">–</button>
+        <button class="x" id="quit" title="Quit">×</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="bubble" id="bubble">ready</div>
+      <div class="orb-wrap ph-hold" id="orbWrap">
+        <div class="glow"></div>
+        <div class="orb" id="orb">
+          <div class="blob">
+            <div class="shine"></div>
+            <div class="shine2"></div>
+            <div class="face happy" id="face">
+              <div class="eyes" id="eyes">
+                <div class="eye" id="eyeL"></div>
+                <div class="eye" id="eyeR"></div>
+              </div>
+              <div class="mouth"></div>
+            </div>
+            <div class="blush b1"></div>
+            <div class="blush b2"></div>
+          </div>
+        </div>
+        <span class="spark s1">✦</span>
+        <span class="spark s2">✦</span>
+        <span class="spark s3">✦</span>
+      </div>
+    </div>
+
+    <div class="ring">
+      <button class="ring-btn r-top" id="ringToggle" title="Start">▶</button>
+      <button class="ring-btn r-right" id="ringReset" title="Reset">↺</button>
+      <button class="ring-btn r-bottom" id="ringMode" title="Switch mode">⇄</button>
+      <button class="ring-btn r-left" id="ringExpand" title="Show full panel">⤢</button>
+    </div>
+    <div class="mini-time" id="miniTime">25:00</div>
+
+    <div class="time" id="time">0 rounds</div>
+
+    <div class="tabs">
+      <button class="tab active" data-mode="breathe">Breathe</button>
+      <button class="tab" data-mode="pomo">Focus</button>
+    </div>
+
+    <div class="controls">
+      <button id="toggle">Start</button>
+      <button id="reset" class="ghost">Reset</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

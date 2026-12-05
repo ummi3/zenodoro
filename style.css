@@ -1,0 +1,421 @@
+/* colors that animate smoothly between phases */
+@property --c1 { syntax: '<color>'; inherits: true; initial-value: #fffbd0; }
+@property --c2 { syntax: '<color>'; inherits: true; initial-value: #ffec7a; }
+@property --c3 { syntax: '<color>'; inherits: true; initial-value: #f5c94a; }
+@property --glow { syntax: '<color>'; inherits: true; initial-value: rgba(255, 222, 90, 0.75); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: transparent;
+  overflow: hidden;
+  height: 100%;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- card (full panel) ---------- */
+.card {
+  position: relative;
+  width: 244px;
+  height: 330px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 30px rgba(60, 60, 100, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 10px 12px;
+  cursor: grab;
+}
+.card:active { cursor: grabbing; }
+
+.top {
+  width: 100%;
+  height: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hint { font-size: 10px; color: #9a9ab0; letter-spacing: 0.5px; }
+.top-btns { display: flex; gap: 2px; }
+.x {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #9a9ab0;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.x:hover { background: #f0eef8; color: #555; }
+
+/* ---------- stage, bubble ---------- */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 158px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.bubble {
+  position: absolute;
+  top: 2px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #55557a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  min-width: 70px;
+  text-align: center;
+}
+
+/* ---------- the buddy ---------- */
+.orb-wrap {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  margin-bottom: 4px;
+  animation: bob 3.2s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.orb {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  transform: scale(1);
+  transition: transform 0.8s ease-out;
+}
+
+.blob {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, var(--c1) 0%, var(--c2) 42%, var(--c3) 100%);
+  box-shadow:
+    inset 0 -12px 22px rgba(255, 255, 255, 0.35),
+    inset 0 8px 16px rgba(255, 255, 255, 0.55),
+    0 10px 22px rgba(0, 0, 0, 0.08);
+  animation: jelly 4s ease-in-out infinite;
+  transition: --c1 1.5s ease, --c2 1.5s ease, --c3 1.5s ease;
+}
+
+@keyframes jelly {
+  0%, 100% { border-radius: 50% 50% 48% 52% / 55% 55% 45% 45%; }
+  25% { border-radius: 55% 45% 52% 48% / 50% 58% 42% 50%; }
+  50% { border-radius: 48% 52% 45% 55% / 45% 52% 50% 55%; }
+  75% { border-radius: 52% 48% 55% 45% / 56% 44% 52% 48%; }
+}
+
+.glow {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: var(--glow);
+  filter: blur(16px);
+  animation: glowPulse 3s ease-in-out infinite;
+  transition: --glow 1.5s ease;
+  pointer-events: none;
+}
+@keyframes glowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.65; }
+  50% { transform: scale(1.08); opacity: 0.95; }
+}
+
+/* ---------- breathing and focus colors (each class sets the palette) ---------- */
+.ph-in    { --c1: #fffbd0; --c2: #ffec7a; --c3: #f5c94a; --glow: rgba(255, 222, 90, 0.75); }
+.ph-hold  { --c1: #ffffff; --c2: #f7f4fc; --c3: #d8d0ea; --glow: rgba(235, 230, 250, 0.8); }
+.ph-out   { --c1: #f2fde9; --c2: #c4f0b4; --c3: #84d68b; --glow: rgba(150, 230, 150, 0.75); }
+.ph-focus { --c1: #e4fffc; --c2: #8ee8e2; --c3: #2fb2b7; --glow: rgba(70, 200, 205, 0.75); }
+.ph-break { --c1: #fff3ea; --c2: #ffd2b3; --c3: #f4a282; --glow: rgba(250, 170, 130, 0.75); }
+
+.shine {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  width: 34px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  transform: rotate(-25deg);
+}
+.shine2 {
+  position: absolute;
+  top: 44px;
+  right: 16px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- face ---------- */
+.face {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyes {
+  display: flex;
+  gap: 22px;
+  transition: transform 0.15s ease-out;
+}
+
+.eye {
+  position: relative;
+  width: 17px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2b2750;
+  transition: height 0.25s, width 0.25s, border-radius 0.25s;
+}
+.eye::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  top: 4px;
+  left: 3px;
+}
+.eye::before {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  top: 12px;
+  left: 10px;
+}
+
+.mouth {
+  width: 16px;
+  height: 8px;
+  border-bottom: 3px solid #2b2750;
+  border-radius: 0 0 16px 16px;
+  margin-top: 8px;
+  transition: all 0.25s;
+}
+
+/* expressions */
+.face.happy .eye { width: 17px; height: 22px; }
+.face.happy .mouth { width: 16px; height: 8px; border-bottom: 3px solid #2b2750; border-radius: 0 0 16px 16px; }
+
+.face.calm .eye { width: 17px; height: 12px; border-radius: 50%; }
+.face.calm .mouth { width: 9px; height: 4px; border-bottom-width: 2.5px; }
+
+.face.focus .eye { width: 17px; height: 13px; border-radius: 40% 40% 50% 50%; }
+.face.focus .mouth { width: 12px; height: 0; border-radius: 0; }
+
+.face.sleepy .eye { width: 17px; height: 10px; border-radius: 50% 50% 40% 40%; }
+.face.sleepy .mouth { width: 10px; height: 10px; border: 3px solid #2b2750; border-radius: 50%; background: transparent; }
+
+.face.surprised .eye { width: 19px; height: 26px; }
+.face.surprised .mouth { width: 11px; height: 13px; border: 3px solid #2b2750; border-radius: 50%; background: transparent; }
+
+.face.sparkle .eye { width: 18px; height: 23px; }
+.face.sparkle .mouth { width: 24px; height: 12px; border-bottom: 3px solid #2b2750; border-radius: 0 0 24px 24px; }
+
+/* closed eyes go last so they win over the expressions above */
+.face.closed .eye { height: 3px; border-radius: 3px; }
+.eye.blink { height: 3px !important; border-radius: 3px !important; }
+
+.blush {
+  position: absolute;
+  top: 64px;
+  width: 18px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 120, 150, 0.45);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.blush.b1 { left: 14px; }
+.blush.b2 { right: 14px; }
+.card.blushing .blush { opacity: 1; }
+
+/* sparkles around the buddy on a good moment */
+.spark {
+  position: absolute;
+  font-size: 15px;
+  color: #fff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  animation: twinkle 1.6s ease-in-out infinite;
+}
+.spark.s1 { top: -2px; right: 8px; }
+.spark.s2 { top: 40px; left: -8px; }
+.spark.s3 { bottom: 6px; right: -6px; }
+.card.sparkling .spark { opacity: 1; }
+@keyframes twinkle {
+  0%, 100% { transform: scale(0.8); }
+  50% { transform: scale(1.15); }
+}
+
+/* one-off motions */
+.jump { animation: jump 0.6s ease-out; }
+.wiggle { animation: wiggle 0.5s ease-in-out; }
+@keyframes jump {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(-22px); }
+  60% { transform: translateY(0); }
+  80% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+/* ---------- full panel readouts and controls ---------- */
+.time {
+  font-size: 26px;
+  font-weight: 600;
+  color: #3e3c63;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabs {
+  display: flex;
+  background: #f0eef8;
+  border-radius: 14px;
+  padding: 3px;
+  margin-top: 8px;
+  width: 200px;
+}
+.tab {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: 5px;
+  border-radius: 11px;
+  font-size: 12px;
+  color: #6d6a90;
+  cursor: pointer;
+}
+.tab.active {
+  background: #fff;
+  color: #3e3c63;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.controls button {
+  border: none;
+  padding: 7px 20px;
+  border-radius: 12px;
+  font-size: 13px;
+  cursor: pointer;
+  background: #3e3c63;
+  color: #fff;
+}
+.controls button.ghost { background: #eeeef6; color: #3e3c63; }
+.controls button:hover { filter: brightness(1.08); }
+
+/* ---------- buddy-only mode ---------- */
+.card.compact {
+  width: 220px;
+  height: 240px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  align-items: center;
+  justify-content: center;
+}
+.card.compact .top,
+.card.compact .bubble,
+.card.compact .time,
+.card.compact .tabs,
+.card.compact .controls { display: none; }
+
+.card.compact .stage {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  justify-content: center;
+}
+.card.compact .orb-wrap { margin: 0; }
+
+/* the ring of buttons appears when the mouse is over the buddy */
+.ring {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+.card.compact .ring { display: block; }
+
+.ring-btn {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  font-size: 14px;
+  color: #3e3c63;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+.card.compact:hover .ring-btn {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+.r-top    { left: 94px; top: 34px; }
+.r-bottom { left: 94px; top: 174px; }
+.r-left   { left: 24px; top: 104px; }
+.r-right  { left: 164px; top: 104px; }
+
+.mini-time {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  color: #3e3c63;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  display: none;
+}
+.card.compact .mini-time { display: block; }
+.card.compact.show-mini .mini-time { opacity: 1; }
