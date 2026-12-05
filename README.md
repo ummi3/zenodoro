@@ -15,3 +15,11 @@ A cute jelly buddy that helps you do box breathing and Pomodoro focus sessions. 
 ## Setup
 
 Double-click `setup-and-run.bat`. It installs what's needed and starts the buddy.
+
+## Screenshots
+
+### Main Page
+![Main Page](screenshots/zen1.png)
+
+### Features
+![Features](screenshots/zendoro.png)
