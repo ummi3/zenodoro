@@ -23,3 +23,7 @@ Double-click `setup-and-run.bat`. It installs what's needed and starts the buddy
 
 ### Features
 ![Features](screenshots/zendoro.png)
+
+### Demonstration
+![Demonstration](screenshots/Breath Buddy 2026-12-06 13-37-52.mp4)
+
